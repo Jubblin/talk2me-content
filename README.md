@@ -16,10 +16,14 @@ the app's own database (Supabase, London).
 
 ## How the app reads it
 
-The app fetches through jsDelivr, pinned to a major version tag, for example
-`https://cdn.jsdelivr.net/gh/Jubblin/talk2me-content@v1/index.json`. Packs
-only reach people after a pull request is merged **and** a new `v1.x.y` tag is
-pushed. This needs the repo to be public; nothing in it is secret.
+The app fetches through jsDelivr's GitHub mirror, which serves the `main`
+branch with CORS headers so the PWA can read it too:
+`https://cdn.jsdelivr.net/gh/Jubblin/talk2me-content@main/index.json`.
+jsDelivr caches for up to 12 hours, so a merged change can take that long to
+reach devices. This needs the repo to be public; nothing in it is secret.
+
+Later, to roll changes out deliberately, the app can pin to a release tag
+(`@v1`) instead of `@main`.
 
 ## Adding or changing a pack
 
@@ -27,8 +31,7 @@ pushed. This needs the repo to be public; nothing in it is secret.
    Bump the pack's `version` when you change it.
 2. Run `node scripts/validate.mjs`.
 3. Open a pull request. Review checks wording, colours, and that any
-   `arasaacId` is an id only (no images are stored here).
-4. After merging, tag a release: `git tag v1.0.1 && git push --tags`.
+   `arasaacId` is an id only (no images are stored here). Merging publishes it.
 
 ## Licence
 
