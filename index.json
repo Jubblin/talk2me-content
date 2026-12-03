@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "packs": [
+    {
+      "id": "starter",
+      "locale": "en-GB",
+      "version": "1.0.0",
+      "title": "Starter vocabulary",
+      "description": "Home, Food and drink, and Feelings boards for a first conversation.",
+      "path": "packs/starter.en-GB.json"
+    }
+  ]
+}
